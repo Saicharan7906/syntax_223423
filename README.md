@@ -6,6 +6,135 @@ CHICHA is a macOS desktop application that remembers everything you forget - wit
 
 CHICHA (short for "ChiCha" - like a friendly nickname) is designed to be the external memory you've always needed. Whether it's your girlfriend's birthday, a work deadline, or where you stored that important password - CHICHA remembers it all and makes sure YOU remember too.
 
+## How It Works - The CHICHA Flow
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           CHICHA WORKFLOW                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+                              ┌──────────────┐
+                              │   YOU TELL   │
+                              │    CHICHA    │
+                              └──────┬───────┘
+                                     │
+                    ┌────────────────┼────────────────┐
+                    ▼                ▼                ▼
+            ┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+            │    CHAT      │ │   SCREEN     │ │   CALENDAR   │
+            │   INPUT      │ │   CAPTURE    │ │    SYNC      │
+            │  "Remind me  │ │  Auto-detect │ │  Two-way     │
+            │   to..."     │ │  promises    │ │  integration │
+            └──────┬───────┘ └──────┬───────┘ └──────┬───────┘
+                   │                │                │
+                   └────────────────┼────────────────┘
+                                    ▼
+                         ┌─────────────────────┐
+                         │   AI PROCESSING     │
+                         │   (Claude API)      │
+                         │                     │
+                         │  • Parse content    │
+                         │  • Extract dates    │
+                         │  • Categorize       │
+                         │  • Detect urgency   │
+                         └──────────┬──────────┘
+                                    │
+                                    ▼
+                         ┌─────────────────────┐
+                         │   MEMORY STORAGE    │
+                         │   (Core Data)       │
+                         │                     │
+                         │  • Content          │
+                         │  • Category         │
+                         │  • Due Date/Time    │
+                         │  • Context          │
+                         └──────────┬──────────┘
+                                    │
+               ┌────────────────────┼────────────────────┐
+               ▼                    ▼                    ▼
+      ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+      │   PERMANENT    │  │  SCHEDULED     │  │   QUICK        │
+      │   STORAGE      │  │  REMINDER      │  │   RECALL       │
+      │                │  │                │  │                │
+      │  Passwords,    │  │  With due      │  │  "What's       │
+      │  Info, etc.    │  │  date/time     │  │  Sarah's       │
+      │                │  │                │  │  favorite?"    │
+      └────────────────┘  └───────┬────────┘  └────────────────┘
+                                  │
+                                  ▼
+                    ┌─────────────────────────┐
+                    │   ESCALATION ENGINE     │
+                    │                         │
+                    │   Time remaining:       │
+                    │   ─────────────────     │
+                    │   >30 min  → Whisper    │
+                    │   15-30min → Nudge      │
+                    │   5-15 min → Push       │
+                    │   ≤5 min   → Roast      │
+                    │   Missed   → Brutal     │
+                    └───────────┬─────────────┘
+                                │
+           ┌────────────────────┼────────────────────┐
+           ▼                    ▼                    ▼
+   ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
+   │   WHISPER    │    │    NUDGE     │    │    PUSH      │
+   │   Level 1    │    │   Level 2    │    │   Level 3    │
+   │              │    │              │    │              │
+   │  Gentle      │    │  Concerned   │    │  Urgent      │
+   │  reminder    │───▶│  follow-up   │───▶│  warning     │
+   │  🔔          │    │  🔔⚠️        │    │  ⚠️          │
+   └──────────────┘    └──────────────┘    └──────┬───────┘
+                                                  │
+                              ┌────────────────────┘
+                              ▼
+           ┌──────────────────────────────────────┐
+           │              ROAST                    │
+           │             Level 4                   │
+           │                                       │
+           │  "Oh, so we're just IGNORING         │
+           │   important things now?"              │
+           │                                       │
+           │  🔥 Full popup + Voice + Sass 🔥     │
+           └─────────────────┬────────────────────┘
+                             │
+                             ▼
+           ┌──────────────────────────────────────┐
+           │              BRUTAL                   │
+           │             Level 5                   │
+           │                                       │
+           │  "Congratulations. You've           │
+           │   disappointed everyone."            │
+           │                                       │
+           │  💀 Maximum judgment mode 💀         │
+           └─────────────────┬────────────────────┘
+                             │
+         ┌───────────────────┼───────────────────┐
+         ▼                   ▼                   ▼
+  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+  │  COMPLETE   │    │   SNOOZE    │    │   DISMISS   │
+  │     ✓       │    │   10 min    │    │     ✗       │
+  │             │    │     ↻       │    │             │
+  │  Well done! │    │  (Loops     │    │  Ignored    │
+  │  Proud of   │    │   back up)  │    │  (judged)   │
+  │  you!       │    │             │    │             │
+  └─────────────┘    └─────────────┘    └─────────────┘
+```
+
+### The Escalation Journey
+
+```
+TIME REMAINING          LEVEL           TONE              ACTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     >30 min     →     WHISPER    →   Friendly      →   Gentle ping
+    15-30 min    →      NUDGE     →   Concerned     →   Subtle popup
+     5-15 min    →      PUSH      →   Urgent        →   Prominent alert
+      ≤5 min     →      ROAST     →   Sarcastic     →   Full takeover
+     MISSED      →     BRUTAL     →   Savage        →   Maximum guilt
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+* Girlfriend stuff escalates ONE LEVEL FASTER (because priorities!)
+```
+
 ### Key Features
 
 #### Memory Storage
